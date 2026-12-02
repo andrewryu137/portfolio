@@ -2,268 +2,311 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Andrew Ryu — Computer Science @ UIUC</title>
-  <meta name="description" content="Andrew Ryu is a Computer Science student at the University of Illinois Urbana-Champaign working on machine learning and data science." />
+  <meta name="description" content="Andrew Ryu is a Computer Science student at the University of Illinois Urbana-Champaign who aspires to become a software engineer, AI engineer, or researcher." />
   <meta property="og:title" content="Andrew Ryu — Computer Science @ UIUC" />
-  <meta property="og:description" content="CS student at UIUC. Machine learning, data science, and the occasional game project." />
+  <meta property="og:description" content="CS student at UIUC aspiring to become a software engineer, AI engineer, or researcher." />
   <meta property="og:image" content="/assets/poster.jpg" />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" content="#0f1016" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#about">Skip to content</a>
 
-  <!-- ============ NAV ============ -->
-  <header class="nav" id="top">
-    <a class="nav__brand" href="#top" aria-label="Andrew Ryu, back to top">
-      <span class="nav__mark">AR</span>
-      <span class="nav__name">Andrew Ryu</span>
+  <!-- Background: slowly turning astrolabe + paper grain -->
+  <div class="backdrop" aria-hidden="true">
+    <svg class="astrolabe" viewBox="0 0 600 600">
+      <g fill="none" stroke="currentColor">
+        <circle cx="300" cy="300" r="290" stroke-width="1" />
+        <circle cx="300" cy="300" r="270" stroke-width="0.6" stroke-dasharray="2 6" />
+        <circle cx="300" cy="300" r="210" stroke-width="1" />
+        <circle cx="300" cy="300" r="120" stroke-width="0.6" />
+        <circle cx="300" cy="300" r="40" stroke-width="1" />
+        <ellipse cx="300" cy="300" rx="210" ry="90" stroke-width="0.6" transform="rotate(-24 300 300)" />
+        <ellipse cx="300" cy="300" rx="210" ry="90" stroke-width="0.6" transform="rotate(36 300 300)" />
+        <path d="M300 10 V590 M10 300 H590" stroke-width="0.5" />
+        <path d="M95 95 L505 505 M505 95 L95 505" stroke-width="0.4" />
+        <g stroke-width="1">
+          <path d="M300 10 v16 M300 574 v16 M10 300 h16 M574 300 h16" />
+        </g>
+      </g>
+      <g fill="currentColor">
+        <path d="M300 238 l8 54 54 8 -54 8 -8 54 -8 -54 -54 -8 54 -8z" opacity=".8" />
+        <circle cx="412" cy="196" r="3" /><circle cx="170" cy="420" r="2.5" /><circle cx="460" cy="380" r="2" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Page-change wipe (three slanted bands) -->
+  <div class="wipe" aria-hidden="true"><i class="wipe__a"></i><i class="wipe__b"></i><i class="wipe__c"></i></div>
+
+  <!-- First-visit title card -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__inner">
+      <span class="intro__kicker">A Portfolio</span>
+      <span class="intro__name">Andrew Ryu</span>
+      <span class="intro__stroke"></span>
+    </div>
+  </div>
+
+  <!-- Top bar (mobile) -->
+  <header class="topbar">
+    <a class="brand" href="#home" data-go="home" aria-label="Andrew Ryu, home">
+      <span class="brand__seal">AR</span>
+      <span class="brand__name">Andrew Ryu</span>
     </a>
-    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-      <span></span><span></span>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span class="menu-btn__label">Menu</span>
+      <span class="menu-btn__icon"><i></i><i></i></span>
     </button>
-    <nav class="nav__links" id="nav-links" aria-label="Primary">
-      <a href="#about"><i>01</i>About</a>
-      <a href="#skills"><i>02</i>Skills</a>
-      <a href="#projects"><i>03</i>Projects</a>
-      <a href="#experience"><i>04</i>Experience</a>
-      <a href="#contact"><i>05</i>Contact</a>
-    </nav>
   </header>
 
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero__lines" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </div>
+  <!-- Chapter menu -->
+  <nav class="menu" id="menu" aria-label="Chapters">
+    <a class="menu__brand" href="#home" data-go="home">
+      <span class="brand__seal">AR</span>
+      <span>
+        <span class="menu__brand-name">Andrew Ryu</span>
+        <span class="menu__brand-sub">Computer Science · UIUC</span>
+      </span>
+    </a>
+    <ol class="menu__list">
+      <li><a href="#home" data-go="home"><span class="menu__num">✦</span><span class="menu__label">Prologue</span></a></li>
+      <li><a href="#about" data-go="about"><span class="menu__num">I</span><span class="menu__label">About</span></a></li>
+      <li><a href="#skills" data-go="skills"><span class="menu__num">II</span><span class="menu__label">Skills</span></a></li>
+      <li><a href="#projects" data-go="projects"><span class="menu__num">III</span><span class="menu__label">Projects</span></a></li>
+      <li><a href="#journey" data-go="journey"><span class="menu__num">IV</span><span class="menu__label">Journey</span></a></li>
+      <li><a href="#contact" data-go="contact"><span class="menu__num">V</span><span class="menu__label">Contact</span></a></li>
+    </ol>
+    <div class="menu__foot">
+      <a href="mailto:andrewjhryu@icloud.com">andrewjhryu@icloud.com</a>
+      <span class="menu__social">
+        <a href="https://www.linkedin.com/in/ajhryu/" target="_blank" rel="noopener">LinkedIn</a>
+        <span aria-hidden="true">◆</span>
+        <a href="https://github.com/andrewryu137" target="_blank" rel="noopener">GitHub</a>
+      </span>
+      <span class="menu__hint">Use ← → keys to turn pages</span>
+    </div>
+  </nav>
 
-      <div class="hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow"><span class="tick"></span>Portfolio · 2026</p>
-          <h1 class="hero__name">
-            <span class="hero__first">Andrew</span>
-            <span class="hero__last">Ryu<span class="hero__slash" aria-hidden="true"></span></span>
+  <main class="stage" id="main">
+
+    <!-- ============ PROLOGUE / HERO ============ -->
+    <section class="page page--home" id="home" data-title="Prologue" aria-label="Introduction">
+      <div class="home">
+        <div class="home__copy">
+          <p class="kicker" data-anim><span class="orn-dot"></span>Portfolio · Computer Science · UIUC</p>
+          <h1 class="home__name" data-anim>
+            <span class="home__first">Andrew</span>
+            <span class="home__last">Ryu<span class="brush brush--name" aria-hidden="true"></span></span>
           </h1>
-          <p class="hero__role">Computer Science student at the <strong>University of Illinois Urbana-Champaign</strong>, focused on machine learning and data science.</p>
-          <div class="hero__cta">
-            <a class="btn btn--solid" href="#projects"><span>View project</span><b aria-hidden="true">→</b></a>
-            <a class="btn" href="#contact"><span>Get in touch</span></a>
+          <p class="home__role" data-anim>Computer Science student at UIUC, working toward a future as a <em>software engineer</em>, <em>AI engineer</em>, or <em>researcher</em>.</p>
+          <div class="actions" data-anim>
+            <a class="btn btn--light" href="#about" data-go="about"><span>Begin</span></a>
+            <a class="btn" href="#projects" data-go="projects"><span>View Project</span></a>
+            <a class="btn" href="#contact" data-go="contact"><span>Contact</span></a>
           </div>
         </div>
 
-        <aside class="hud" aria-label="Quick facts">
-          <div class="hud__head">
-            <span>Profile</span>
-            <span class="hud__live"><i></i>Open to opportunities</span>
+        <aside class="card card--profile" data-anim aria-label="Profile">
+          <div class="card__ribbon">Profile</div>
+          <div class="card__portrait" aria-hidden="true">
+            <span>AR</span>
           </div>
-          <dl class="hud__rows">
-            <div><dt>Major</dt><dd>Computer Science, B.S.</dd></div>
-            <div><dt>School</dt><dd>UIUC · Siebel School</dd></div>
-            <div><dt>Class of</dt><dd>2030</dd></div>
+          <dl class="card__rows">
+            <div><dt>Class</dt><dd>Computer Science, B.S.</dd></div>
+            <div><dt>Academy</dt><dd>UIUC · Siebel School</dd></div>
+            <div><dt>Year</dt><dd>Class of 2030</dd></div>
             <div><dt>GPA</dt><dd>4.0 / 4.0</dd></div>
-            <div><dt>Based in</dt><dd>Cupertino, CA ⇄ Champaign, IL</dd></div>
+            <div><dt>Hometown</dt><dd>Cupertino, CA</dd></div>
           </dl>
-          <div class="hud__focus">
-            <span class="chip chip--blue">Machine Learning</span>
-            <span class="chip">Python</span>
-            <span class="chip">Data Science</span>
-          </div>
+          <p class="card__status"><span class="card__gem"></span>Open to opportunities</p>
         </aside>
       </div>
-
-      <a class="hero__scroll" href="#about" aria-label="Scroll to About">
-        <span>Scroll</span><i></i>
-      </a>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
-      <header class="sec-head">
-        <span class="sec-head__num">01</span>
-        <h2 class="sec-head__title">About</h2>
-        <span class="sec-head__rule"></span>
+    <!-- ============ I. ABOUT ============ -->
+    <section class="page" id="about" data-title="About" aria-labelledby="about-title">
+      <header class="chapter" data-anim>
+        <span class="chapter__num" aria-hidden="true" data-n="I"></span>
+        <div>
+          <span class="chapter__kicker">Chapter One</span>
+          <h2 class="chapter__title" id="about-title">About Me</h2>
+        </div>
+        <span class="brush brush--title" aria-hidden="true"></span>
       </header>
 
       <div class="about">
         <div class="about__text">
-          <p class="lead">I'm a first-year Computer Science student at UIUC's Siebel School of Computing and Data Science, and I grew up in Cupertino, California.</p>
-          <p>I got hooked on machine learning the summer before college at Stanford's Pre-Collegiate Summer Institutes, where I trained nine different models to tell real gamma-ray signals apart from atmospheric noise in telescope data. What stuck with me wasn't just getting a good score. It was digging into <em>why</em> the model worked, like finding out that the shape of a light ellipse mattered more than anything else.</p>
-          <p>At Illinois I've joined ACM SIGAIDA, AgenticAI, Project Code, and the Illinois Data Science Club so I can keep building in AI and data. I spent almost two years as an assistant tennis instructor, which taught me how to explain things clearly and stay patient. When I'm not coding, you'll find me on the tennis court, at the golf range, or tinkering with a game project of my own.</p>
+          <p class="lead" data-anim>I'm a Computer Science student at the University of Illinois Urbana-Champaign, studying in the Siebel School of Computing and Data Science.</p>
+          <p data-anim>I want to become a software engineer, an AI engineer, or a researcher. I haven't picked one yet, so right now I'm trying a bit of everything. That's why I joined ACM SIGAIDA, AgenticAI, Project Code, and the Illinois Data Science Club: I get to learn from people who are already building real things in AI and software.</p>
+          <p data-anim>More than anything, I love creating. Whether it's a program, a model, or a new piece on the piano, I enjoy starting from a blank page and ending up with something that works. When I'm away from the keyboard, you'll usually find me at the piano, on the tennis court, or at the golf course.</p>
         </div>
 
         <div class="about__cards">
-          <div class="stat">
-            <span class="stat__num">9</span>
-            <span class="stat__label">ML models trained &amp; compared</span>
-          </div>
-          <div class="stat">
-            <span class="stat__num">0.911</span>
-            <span class="stat__label">Best F1 score (tuned XGBoost)</span>
-          </div>
-          <div class="stat">
-            <span class="stat__num">6</span>
-            <span class="stat__label">Campus orgs &amp; clubs</span>
-          </div>
+          <article class="mini" data-anim>
+            <span class="mini__label">Studying</span>
+            <p class="mini__value">B.S. Computer Science</p>
+            <p class="mini__sub">UIUC · Class of 2030</p>
+          </article>
+          <article class="mini" data-anim>
+            <span class="mini__label">Aspiring to be</span>
+            <p class="mini__value">Software Engineer · AI Engineer · Researcher</p>
+          </article>
+          <article class="mini" data-anim>
+            <span class="mini__label">Off the clock</span>
+            <ul class="hobbies">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M7 5v8 M11 5v8 M15 5v8 M19 5v8 M6 5v5h2V5 M14 5v5h2V5 M18 5v5h2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Piano</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 6.5c3 2.5 3 8.5 0 11 M18.5 6.5c-3 2.5-3 8.5 0 11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Tennis</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V3l9 3.5L8 10" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="11" cy="21" rx="7" ry="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Golf</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section class="section" id="skills">
-      <header class="sec-head">
-        <span class="sec-head__num">02</span>
-        <h2 class="sec-head__title">Skills</h2>
-        <span class="sec-head__rule"></span>
+    <!-- ============ II. SKILLS ============ -->
+    <section class="page" id="skills" data-title="Skills" aria-labelledby="skills-title">
+      <header class="chapter" data-anim>
+        <span class="chapter__num" aria-hidden="true" data-n="II"></span>
+        <div>
+          <span class="chapter__kicker">Chapter Two</span>
+          <h2 class="chapter__title" id="skills-title">Skills</h2>
+        </div>
+        <span class="brush brush--title" aria-hidden="true"></span>
       </header>
 
       <div class="skills">
-        <article class="skill-group">
-          <h3><span class="skill-group__idx">A</span>Languages</h3>
+        <article class="skill" data-anim>
+          <h3 class="skill__title"><span class="skill__glyph">◆</span>Languages</h3>
+          <ul class="tags"><li>Python</li><li>SQL</li></ul>
+        </article>
+        <article class="skill" data-anim>
+          <h3 class="skill__title"><span class="skill__glyph">◆</span>Machine Learning</h3>
           <ul class="tags">
-            <li>Python</li>
-            <li>SQL</li>
+            <li>Supervised Learning</li><li>Predictive Modeling</li><li>Feature Engineering</li>
+            <li>Hyperparameter Tuning</li><li>Model Evaluation (F1, Precision/Recall)</li>
           </ul>
         </article>
-        <article class="skill-group">
-          <h3><span class="skill-group__idx">B</span>Machine Learning</h3>
+        <article class="skill" data-anim>
+          <h3 class="skill__title"><span class="skill__glyph">◆</span>Libraries &amp; Tools</h3>
           <ul class="tags">
-            <li>Supervised Learning</li>
-            <li>Predictive Modeling</li>
-            <li>Feature Engineering</li>
-            <li>Hyperparameter Tuning</li>
-            <li>Model Evaluation (F1, Precision/Recall)</li>
+            <li>scikit-learn</li><li>XGBoost</li><li>pandas</li><li>NumPy</li>
+            <li>Matplotlib</li><li>seaborn</li><li>Jupyter</li><li>Git &amp; GitHub</li>
           </ul>
         </article>
-        <article class="skill-group">
-          <h3><span class="skill-group__idx">C</span>Libraries &amp; Tools</h3>
-          <ul class="tags">
-            <li>scikit-learn</li>
-            <li>XGBoost</li>
-            <li>pandas</li>
-            <li>NumPy</li>
-            <li>Matplotlib</li>
-            <li>seaborn</li>
-            <li>Jupyter</li>
-            <li>Git &amp; GitHub</li>
-          </ul>
-        </article>
-        <article class="skill-group">
-          <h3><span class="skill-group__idx">D</span>Data &amp; Backend</h3>
-          <ul class="tags">
-            <li>Data Analysis</li>
-            <li>Data Visualization</li>
-            <li>Back-end Operations</li>
-          </ul>
+        <article class="skill" data-anim>
+          <h3 class="skill__title"><span class="skill__glyph">◆</span>Data &amp; Backend</h3>
+          <ul class="tags"><li>Data Analysis</li><li>Data Visualization</li><li>Back-end Operations</li></ul>
         </article>
       </div>
     </section>
 
-    <!-- ============ PROJECTS ============ -->
-    <section class="section" id="projects">
-      <header class="sec-head">
-        <span class="sec-head__num">03</span>
-        <h2 class="sec-head__title">Projects</h2>
-        <span class="sec-head__rule"></span>
+    <!-- ============ III. PROJECTS ============ -->
+    <section class="page" id="projects" data-title="Projects" aria-labelledby="projects-title">
+      <header class="chapter" data-anim>
+        <span class="chapter__num" aria-hidden="true" data-n="III"></span>
+        <div>
+          <span class="chapter__kicker">Chapter Three</span>
+          <h2 class="chapter__title" id="projects-title">Projects</h2>
+        </div>
+        <span class="brush brush--title" aria-hidden="true"></span>
       </header>
 
       <article class="project">
-        <a class="project__media" href="https://github.com/andrewryu137/gamma-ray-ml-classification/blob/main/SPCMachineLearningPoster.pdf" target="_blank" rel="noopener">
+        <a class="project__frame" data-anim href="https://github.com/andrewryu137/gamma-ray-ml-classification/blob/main/SPCMachineLearningPoster.pdf" target="_blank" rel="noopener">
           <img src="/assets/poster.jpg" alt="Research poster: MAGIC Gamma Telescope Prediction Using Machine Learning, showing the dataset, results table, feature importance chart and confusion matrix" width="1600" height="1200" loading="lazy" />
-          <span class="project__media-tag">View research poster ↗</span>
+          <span class="project__frame-tag">View research poster ↗</span>
         </a>
 
         <div class="project__body">
-          <p class="project__meta"><span class="chip chip--orange">Featured</span> Summer 2026 · Stanford Pre-Collegiate Summer Institutes</p>
-          <h3 class="project__title">MAGIC Gamma Telescope Event Classification</h3>
-          <p class="project__desc">A machine learning pipeline that classifies telescope camera events as real high-energy <strong>gamma rays</strong> or <strong>hadronic noise</strong> from cosmic rays in the upper atmosphere. Using 19,020 simulated Cherenkov telescope events with 11 image features, I trained and compared nine supervised models, then tuned the best one for F1 score so that false alarms and missed signals would be weighed evenly.</p>
-
-          <ul class="project__points">
+          <p class="project__meta" data-anim><span class="seal">Featured</span>Summer 2026 · Stanford Pre-Collegiate Summer Institutes</p>
+          <h3 class="project__title" data-anim>MAGIC Gamma Telescope Event Classification</h3>
+          <p class="project__desc" data-anim>A machine learning pipeline that classifies telescope camera events as real high-energy <strong>gamma rays</strong> or <strong>hadronic noise</strong> from cosmic rays in the upper atmosphere. Using 19,020 simulated Cherenkov telescope events with 11 image features, I trained and compared nine supervised models, then tuned the best one for F1 score so that false alarms and missed signals would be weighed evenly.</p>
+          <ul class="project__points" data-anim>
             <li>Built and evaluated <strong>9 models</strong> (decision trees, bagging, random forest, logistic regression, XGBoost, plus tuned versions) on a 70/30 train–test split.</li>
             <li>Tuned XGBoost came out on top with <strong>0.879 accuracy</strong>, <strong>0.947 recall</strong> and a <strong>0.911 F1 score</strong>.</li>
             <li>Feature-importance analysis showed that <strong>ellipse length</strong> and <strong>camera angle (alpha)</strong> drive most of the prediction.</li>
             <li>Documented the full workflow in a Jupyter notebook and presented the results on a research poster.</li>
           </ul>
-
-          <ul class="tags tags--tech" aria-label="Technologies used">
+          <ul class="tags tags--tech" aria-label="Technologies used" data-anim>
             <li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>seaborn</li><li>Jupyter</li>
           </ul>
-
-          <div class="project__links">
-            <a class="btn btn--solid" href="https://github.com/andrewryu137/gamma-ray-ml-classification" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-              <span>View on GitHub</span>
+          <div class="actions" data-anim>
+            <a class="btn btn--light" href="https://github.com/andrewryu137/gamma-ray-ml-classification" target="_blank" rel="noopener">
+              <span><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</span>
             </a>
             <a class="btn" href="https://github.com/andrewryu137/gamma-ray-ml-classification/blob/main/GammaTelescopeNotebook.ipynb" target="_blank" rel="noopener"><span>Notebook</span></a>
             <a class="btn" href="https://github.com/andrewryu137/gamma-ray-ml-classification/blob/main/SPCMachineLearningPoster.pdf" target="_blank" rel="noopener"><span>Poster (PDF)</span></a>
           </div>
         </div>
-
-        <!-- Results panel -->
-        <div class="results">
-          <div class="results__block">
-            <h4 class="results__title">Model leaderboard <small>Test set</small></h4>
-            <div class="table-wrap">
-              <table class="board">
-                <thead>
-                  <tr><th scope="col">Model</th><th scope="col">Acc.</th><th scope="col">Prec.</th><th scope="col">Recall</th><th scope="col">F1</th></tr>
-                </thead>
-                <tbody>
-                  <tr class="is-best"><th scope="row"><span class="rank">1</span>Tuned XGBoost</th><td>0.879</td><td>0.878</td><td>0.947</td><td><b>0.911</b></td></tr>
-                  <tr><th scope="row"><span class="rank">2</span>XGBoost</th><td>0.877</td><td>0.882</td><td>0.938</td><td>0.909</td></tr>
-                  <tr><th scope="row"><span class="rank">3</span>Random Forest</th><td>0.875</td><td>0.880</td><td>0.936</td><td>0.907</td></tr>
-                  <tr><th scope="row"><span class="rank">4</span>Bagging</th><td>0.862</td><td>0.886</td><td>0.906</td><td>0.896</td></tr>
-                  <tr><th scope="row"><span class="rank">5</span>Decision Tree</th><td>0.816</td><td>0.858</td><td>0.861</td><td>0.859</td></tr>
-                  <tr><th scope="row"><span class="rank">6</span>Logistic Regression</th><td>0.787</td><td>0.800</td><td>0.899</td><td>0.849</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="results__block">
-            <h4 class="results__title">What drives the prediction <small>Tuned XGBoost</small></h4>
-            <ul class="bars">
-              <li style="--v:.584"><span class="bars__label">fLength <small>ellipse length</small></span><span class="bars__track"><span class="bars__fill"></span></span><span class="bars__val">0.584</span></li>
-              <li style="--v:.276"><span class="bars__label">fAlpha <small>camera angle</small></span><span class="bars__track"><span class="bars__fill"></span></span><span class="bars__val">0.276</span></li>
-              <li style="--v:.140"><span class="bars__label">fSize <small>total light</small></span><span class="bars__track"><span class="bars__fill"></span></span><span class="bars__val">0.140</span></li>
-              <li style="--v:.004"><span class="bars__label">Other 7 <small>combined</small></span><span class="bars__track"><span class="bars__fill"></span></span><span class="bars__val">&lt;0.01</span></li>
-            </ul>
-            <p class="results__note">Three of the eleven features carry nearly all of the model's decision-making.</p>
-          </div>
-        </div>
       </article>
+
+      <div class="results">
+        <section class="panel" data-anim aria-labelledby="board-title">
+          <h4 class="panel__title" id="board-title">Model Leaderboard <small>test set</small></h4>
+          <div class="table-wrap">
+            <table class="board">
+              <thead><tr><th scope="col">Model</th><th scope="col">Acc.</th><th scope="col">Prec.</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+              <tbody>
+                <tr class="is-best"><th scope="row"><span class="rank">I</span>Tuned XGBoost</th><td>0.879</td><td>0.878</td><td>0.947</td><td><b>0.911</b></td></tr>
+                <tr><th scope="row"><span class="rank">II</span>XGBoost</th><td>0.877</td><td>0.882</td><td>0.938</td><td>0.909</td></tr>
+                <tr><th scope="row"><span class="rank">III</span>Random Forest</th><td>0.875</td><td>0.880</td><td>0.936</td><td>0.907</td></tr>
+                <tr><th scope="row"><span class="rank">IV</span>Bagging</th><td>0.862</td><td>0.886</td><td>0.906</td><td>0.896</td></tr>
+                <tr><th scope="row"><span class="rank">V</span>Decision Tree</th><td>0.816</td><td>0.858</td><td>0.861</td><td>0.859</td></tr>
+                <tr><th scope="row"><span class="rank">VI</span>Logistic Regression</th><td>0.787</td><td>0.800</td><td>0.899</td><td>0.849</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" data-anim aria-labelledby="feat-title">
+          <h4 class="panel__title" id="feat-title">What Drives the Prediction <small>tuned XGBoost</small></h4>
+          <ul class="bars">
+            <li style="--v:.584"><span class="bars__label">fLength <small>ellipse length</small></span><span class="bars__track"><span class="bars__fill"></span></span><span class="bars__val">0.584</span></li>
+            <li style="--v:.276"><span class="bars__label">fAlpha <small>camera angle</small></span><span class="bars__track"><span class="bars__fill"></span></span><span class="bars__val">0.276</span></li>
+            <li style="--v:.140"><span class="bars__label">fSize <small>total light</small></span><span class="bars__track"><span class="bars__fill"></span></span><span class="bars__val">0.140</span></li>
+            <li style="--v:.004"><span class="bars__label">Other 7 <small>combined</small></span><span class="bars__track"><span class="bars__fill"></span></span><span class="bars__val">&lt;0.01</span></li>
+          </ul>
+          <p class="panel__note">Three of the eleven features carry nearly all of the model's decision-making.</p>
+        </section>
+      </div>
     </section>
 
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="section" id="experience">
-      <header class="sec-head">
-        <span class="sec-head__num">04</span>
-        <h2 class="sec-head__title">Experience &amp; Education</h2>
-        <span class="sec-head__rule"></span>
+    <!-- ============ IV. JOURNEY ============ -->
+    <section class="page" id="journey" data-title="Journey" aria-labelledby="journey-title">
+      <header class="chapter" data-anim>
+        <span class="chapter__num" aria-hidden="true" data-n="IV"></span>
+        <div>
+          <span class="chapter__kicker">Chapter Four</span>
+          <h2 class="chapter__title" id="journey-title">Experience &amp; Education</h2>
+        </div>
+        <span class="brush brush--title" aria-hidden="true"></span>
       </header>
 
-      <div class="timeline-grid">
+      <div class="journey">
         <div>
-          <h3 class="col-title">Education</h3>
+          <h3 class="col-title" data-anim>Education</h3>
           <ol class="timeline">
-            <li class="tl">
+            <li class="tl" data-anim>
               <span class="tl__date">Aug 2026 — May 2030</span>
               <h4 class="tl__title">University of Illinois Urbana-Champaign</h4>
               <p class="tl__org">Siebel School of Computing and Data Science</p>
               <p class="tl__desc">B.S. in Computer Science · GPA 4.0 / 4.0</p>
             </li>
-            <li class="tl">
+            <li class="tl" data-anim>
               <span class="tl__date">Summer 2026</span>
               <h4 class="tl__title">Stanford Pre-Collegiate Summer Institutes</h4>
               <p class="tl__org">Machine Learning</p>
               <p class="tl__desc">Completed an independent ML research project and poster on gamma-ray event classification.</p>
             </li>
-            <li class="tl">
+            <li class="tl" data-anim>
               <span class="tl__date">2022 — 2026</span>
               <h4 class="tl__title">Monta Vista High School</h4>
               <p class="tl__org">Cupertino, CA</p>
@@ -272,9 +315,9 @@
         </div>
 
         <div>
-          <h3 class="col-title">Experience</h3>
+          <h3 class="col-title" data-anim>Experience</h3>
           <ol class="timeline">
-            <li class="tl">
+            <li class="tl" data-anim>
               <span class="tl__date">Sep 2024 — Apr 2026 · 1 yr 8 mos</span>
               <h4 class="tl__title">Assistant Tennis Instructor</h4>
               <p class="tl__org">Lifetime Activities · Part-time · Cupertino, CA</p>
@@ -282,66 +325,74 @@
             </li>
           </ol>
 
-          <h3 class="col-title col-title--spaced">Campus Involvement</h3>
+          <h3 class="col-title col-title--spaced" data-anim>Campus Involvement</h3>
           <ul class="orgs">
-            <li><b>ACM SIGAIDA</b><span>AI &amp; data special interest group</span></li>
-            <li><b>AgenticAI</b><span>AI agents club</span></li>
-            <li><b>Project Code UIUC</b><span>Student software projects</span></li>
-            <li><b>Illinois Data Science Club</b><span>Data science community</span></li>
-            <li><b>Club Tennis</b><span>Competitive tennis</span></li>
-            <li><b>Illinois Golf League</b><span>Golf</span></li>
+            <li data-anim><b>ACM SIGAIDA</b><span>AI &amp; data special interest group</span></li>
+            <li data-anim><b>AgenticAI</b><span>AI agents club</span></li>
+            <li data-anim><b>Project Code UIUC</b><span>Student software projects</span></li>
+            <li data-anim><b>Illinois Data Science Club</b><span>Data science community</span></li>
+            <li data-anim><b>Club Tennis</b><span>Competitive tennis</span></li>
+            <li data-anim><b>Illinois Golf League</b><span>Golf</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
-      <div class="contact__splash" aria-hidden="true"></div>
-      <header class="sec-head">
-        <span class="sec-head__num">05</span>
-        <h2 class="sec-head__title">Contact</h2>
-        <span class="sec-head__rule"></span>
+    <!-- ============ V. CONTACT ============ -->
+    <section class="page page--contact" id="contact" data-title="Contact" aria-labelledby="contact-title">
+      <header class="chapter" data-anim>
+        <span class="chapter__num" aria-hidden="true" data-n="V"></span>
+        <div>
+          <span class="chapter__kicker">Chapter Five</span>
+          <h2 class="chapter__title" id="contact-title">Contact</h2>
+        </div>
+        <span class="brush brush--title" aria-hidden="true"></span>
       </header>
 
-      <div class="contact__inner">
-        <div>
-          <p class="contact__big">Let's build something.</p>
-          <p class="contact__text">I'm looking for research, internship and project opportunities in machine learning and data science. Email is the fastest way to reach me.</p>
+      <div class="contact">
+        <div class="contact__copy">
+          <p class="contact__big" data-anim>Let's create something together.</p>
+          <p class="contact__text" data-anim>I'm looking for research, internship, and project opportunities in software engineering and AI. Email is the fastest way to reach me.</p>
         </div>
 
         <ul class="contact__list">
-          <li>
-            <a class="contact-card" href="mailto:andrewjhryu@icloud.com">
-              <span class="contact-card__k">Email</span>
-              <span class="contact-card__v">andrewjhryu@icloud.com</span>
-              <span class="contact-card__go" aria-hidden="true">→</span>
+          <li data-anim>
+            <a class="letter" href="mailto:andrewjhryu@icloud.com">
+              <span class="letter__k">Email</span>
+              <span class="letter__v">andrewjhryu@icloud.com</span>
+              <span class="letter__go" aria-hidden="true">→</span>
             </a>
           </li>
-          <li>
-            <a class="contact-card" href="https://www.linkedin.com/in/ajhryu/" target="_blank" rel="noopener">
-              <span class="contact-card__k">LinkedIn</span>
-              <span class="contact-card__v">linkedin.com/in/ajhryu</span>
-              <span class="contact-card__go" aria-hidden="true">↗</span>
+          <li data-anim>
+            <a class="letter" href="https://www.linkedin.com/in/ajhryu/" target="_blank" rel="noopener">
+              <span class="letter__k">LinkedIn</span>
+              <span class="letter__v">linkedin.com/in/ajhryu</span>
+              <span class="letter__go" aria-hidden="true">↗</span>
             </a>
           </li>
-          <li>
-            <a class="contact-card" href="https://github.com/andrewryu137" target="_blank" rel="noopener">
-              <span class="contact-card__k">GitHub</span>
-              <span class="contact-card__v">github.com/andrewryu137</span>
-              <span class="contact-card__go" aria-hidden="true">↗</span>
+          <li data-anim>
+            <a class="letter" href="https://github.com/andrewryu137" target="_blank" rel="noopener">
+              <span class="letter__k">GitHub</span>
+              <span class="letter__v">github.com/andrewryu137</span>
+              <span class="letter__go" aria-hidden="true">↗</span>
             </a>
           </li>
         </ul>
       </div>
+
+      <footer class="footer" data-anim>
+        <span>© 2026 Andrew Ryu</span>
+        <span>Built with HTML, CSS &amp; JavaScript · Hosted on Vercel</span>
+      </footer>
     </section>
   </main>
 
-  <footer class="footer">
-    <span>© 2026 Andrew Ryu</span>
-    <span class="footer__mid">Built with HTML, CSS &amp; JavaScript · Hosted on Vercel</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
+  <!-- Page turner -->
+  <div class="pager" aria-label="Page navigation">
+    <button class="pager__btn pager__prev" type="button" aria-label="Previous page"><span aria-hidden="true">‹</span></button>
+    <span class="pager__info" aria-live="polite"><b class="pager__num">I</b><span class="pager__title">Prologue</span></span>
+    <button class="pager__btn pager__next" type="button" aria-label="Next page"><span class="pager__next-label">About</span><span aria-hidden="true">›</span></button>
+  </div>
 
   <script src="/script.js" defer></script>
 </body>
