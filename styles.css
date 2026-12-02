@@ -279,7 +279,8 @@ em { font-style: italic; color: var(--gold-hi); }
 .chapter__num::before { content: attr(data-n); display: block; rotate: -45deg; }
 
 /* ---------- Prologue / Home ---------- */
-.page--home { display: flex; align-items: center; }
+.page--home { display: flex; flex-direction: column; }
+.page--home .home { margin-block: auto; } /* safe centering: never clips when taller than the screen */
 .home {
   width: 100%;
   display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center;
@@ -668,7 +669,7 @@ em { font-style: italic; color: var(--gold-hi); }
   .stage { margin-left: 0; padding-top: 64px; }
   .js .stage { inset: 64px 0 0 0; padding-top: 0; }
   .page { padding-top: 44px; padding-bottom: 120px; min-height: 0; }
-  .page--home { align-items: flex-start; }
+  .page--home .home { margin-top: 0; }
 
   .chapter { gap: 18px; margin-bottom: 36px; }
   .chapter__num { width: 46px; height: 46px; }
